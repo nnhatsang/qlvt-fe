@@ -1,5 +1,6 @@
 import Axios, { AxiosError, AxiosInstance, AxiosResponse } from "axios";
 import { baseApiURL } from "./utils/baseUrl";
+import { getSession } from "next-auth/react";
 
 export function isAxiosResponse<T = any>(args: any): args is AxiosResponse<T> {
   return args.data !== undefined;
@@ -16,7 +17,24 @@ const axios: AxiosInstance = Axios.create({
   },
   withCredentials: true,
 });
+axios.interceptors.request.use(
+  async (config) => {
+    // getSession hoạt động ở Client Side
 
+      if (typeof window === 'undefined') {
+        return config;
+      }
+
+    const session = await getSession();
+
+    if (session?.accessToken) {
+      config.headers.Authorization = `Bearer ${session.accessToken}`;
+    }
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
 axios.interceptors.response.use(
   (response) => {
     // const { data } = response;
