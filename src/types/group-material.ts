@@ -1,3 +1,5 @@
+import { DefaultParamsRequest } from './request';
+
 export interface IGroupMaterial {
   _id: string;
   name: string;
@@ -5,3 +7,4 @@ export interface IGroupMaterial {
   createdAt: string;
   updatedAt: string;
 }
+export interface IGroupMaterialParams extends DefaultParamsRequest {}

@@ -1,6 +1,6 @@
 import { UserNav } from "@/components/admin-panel/user-nav";
 import { SheetMenu } from "@/components/admin-panel/sheet-menu";
-import { ModeToggle } from "../mode-toggle";
+import { ModeToggle } from "../shared/mode-toggle";
 
 interface NavbarProps {
   title: string;

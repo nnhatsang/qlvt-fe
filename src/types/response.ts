@@ -5,11 +5,6 @@ export type DefaultResponse<T> = {
   code?: string;
 };
 
-export type DefaultResponseWithPagination<T> = {
-  data: IPaginationResponse<T>;
-  message: string;
-  success?: boolean;
-};
 
 export type IPaginationResponse<T> = {
   items: T[];

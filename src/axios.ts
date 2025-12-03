@@ -1,6 +1,6 @@
-import Axios, { AxiosError, AxiosInstance, AxiosResponse } from "axios";
-import { baseApiURL } from "./utils/baseUrl";
-import { getSession } from "next-auth/react";
+import Axios, { AxiosError, AxiosInstance, AxiosResponse } from 'axios';
+import { baseApiURL } from './utils/baseUrl';
+import { getSession } from 'next-auth/react';
 
 export function isAxiosResponse<T = any>(args: any): args is AxiosResponse<T> {
   return args.data !== undefined;
@@ -13,7 +13,7 @@ export function isAxiosError<T = any>(args: any): args is AxiosError<T> {
 const axios: AxiosInstance = Axios.create({
   baseURL: baseApiURL,
   headers: {
-    "Content-Type": "application/json",
+    'Content-Type': 'application/json',
   },
   withCredentials: true,
 });
@@ -21,9 +21,9 @@ axios.interceptors.request.use(
   async (config) => {
     // getSession hoạt động ở Client Side
 
-      if (typeof window === 'undefined') {
-        return config;
-      }
+    if (typeof window === 'undefined') {
+      return config;
+    }
 
     const session = await getSession();
 
@@ -36,16 +36,16 @@ axios.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 axios.interceptors.response.use(
-  (response) => {
-    // const { data } = response;
-    // const { sessionKey } = useCryptoKey.getState();
-
-    // if (data.encrypted) {
-    //   const decryptedData = decrypt(data.encrypted, sessionKey);
-    //   return { ...response, data: JSON.parse(decryptedData) };
-    // }
-
-    return response;
+  async (response) => {
+    if (response.config.responseType === 'blob') {
+      return response;
+    }
+    return {
+      ...response,
+      data: response.data.data,
+      status: response.data.statusCode,
+      message: response.data.message,
+    };
   },
   async (error) => {
     // if (error.response.status === 401) {

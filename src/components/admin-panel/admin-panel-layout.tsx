@@ -5,6 +5,7 @@ import { useSidebar } from "@/hooks/use-sidebar";
 import { cn } from "@/lib/utils";
 import { ContentLayout } from "./content-layout";
 import { useStore } from "@/hooks/use-store";
+import { TooltipProvider } from "@/components/ui/tooltip"; // Import thêm
 
 export default function AdminPanelLayout({ children }: { children: React.ReactNode }) {
   const sidebar = useStore(useSidebar, (x) => x);
@@ -12,23 +13,25 @@ export default function AdminPanelLayout({ children }: { children: React.ReactNo
   const { getOpenState, settings } = sidebar;
   return (
     <>
-      <Sidebar />
-      <main
-        className={cn(
-          "min-h-[calc(100vh)] bg-zinc-50 dark:bg-zinc-900 transition-[margin-left] ease-in-out duration-300",
-          !settings.disabled && (!getOpenState() ? "lg:ml-[90px]" : "lg:ml-72")
-        )}
-      >
-        {children}
-      </main>
-      <footer
-        className={cn(
-          "transition-[margin-left] ease-in-out duration-300",
-          !settings.disabled && (!getOpenState() ? "lg:ml-[90px]" : "lg:ml-72")
-        )}
-      >
-        {/* <Footer /> */}
-      </footer>
+      <TooltipProvider disableHoverableContent>
+        <Sidebar />
+        <main
+          className={cn(
+            'min-h-[calc(100vh)] bg-zinc-50 dark:bg-zinc-900 transition-[margin-left] ease-in-out duration-300',
+            !settings.disabled && (!getOpenState() ? 'lg:ml-[90px]' : 'lg:ml-72')
+          )}
+        >
+          {children}
+        </main>
+        <footer
+          className={cn(
+            'transition-[margin-left] ease-in-out duration-300',
+            !settings.disabled && (!getOpenState() ? 'lg:ml-[90px]' : 'lg:ml-72')
+          )}
+        >
+          {/* <Footer /> */}
+        </footer>
+      </TooltipProvider>
     </>
   );
 }
