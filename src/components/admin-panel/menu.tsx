@@ -23,7 +23,7 @@ export function Menu({ isOpen }: MenuProps) {
   return (
     // 1. Đặt TooltipProvider RA NGOÀI CÙNG
       <div className="flex flex-col h-full w-full min-h-0">
-        <ScrollArea className="flex-1 w-full overflow-hidden [&>div>div[style]]:!block px-0 md:px-2">
+        <ScrollArea className="flex-1 w-full overflow-hidden [&>div>div[style]]:block! px-0 md:px-2">
           <nav className="mt-8 w-full">
             <ul className="flex flex-col items-start space-y-1 px-2 md:px-0">
               {menuList.map(({ groupLabel, menus }, index) => (

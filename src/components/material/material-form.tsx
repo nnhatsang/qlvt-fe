@@ -85,12 +85,12 @@ export const MaterialFormSheet = () => {
 
   return (
     <Sheet open={showSheet} onOpenChange={onClose}>
-      <SheetContent className="w-[400px] sm:w-[600px] overflow-y-auto px-2">
+      <SheetContent className="w-full sm:w-[540px] overflow-y-auto px-4">
+        {' '}
         <SheetHeader>
           <SheetTitle>{isCreate ? 'Thêm vật tư mới' : 'Cập nhật vật tư'}</SheetTitle>
           <SheetDescription>Nhập đầy đủ thông tin bên dưới.</SheetDescription>
         </SheetHeader>
-
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 mt-4 pb-10">
             <FormField
@@ -113,11 +113,11 @@ export const MaterialFormSheet = () => {
                 control={form.control}
                 name="groupId"
                 render={({ field }) => (
-                  <FormItem>
+                  <FormItem className="w-full">
                     <FormLabel>Nhóm vật tư</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                       <FormControl>
-                        <SelectTrigger>
+                        <SelectTrigger className="w-full">
                           <SelectValue placeholder={isLoadingGroups ? 'Đang tải...' : 'Chọn nhóm'} />
                         </SelectTrigger>
                       </FormControl>
@@ -137,11 +137,11 @@ export const MaterialFormSheet = () => {
                 control={form.control}
                 name="levelId"
                 render={({ field }) => (
-                  <FormItem>
+                  <FormItem className='w-full'>
                     <FormLabel>Phân cấp</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                       <FormControl>
-                        <SelectTrigger>
+                        <SelectTrigger className='w-full'>
                           <SelectValue placeholder={isLoadingLevels ? 'Đang tải...' : 'Chọn cấp'} />
                         </SelectTrigger>
                       </FormControl>
@@ -164,11 +164,11 @@ export const MaterialFormSheet = () => {
                 control={form.control}
                 name="unit"
                 render={({ field }) => (
-                  <FormItem>
+                  <FormItem className="w-full">
                     <FormLabel>Đơn vị tính</FormLabel>
                     <FormControl>
                       <Select onValueChange={(value) => field.onChange(value as EMaterialUnit)} value={field.value}>
-                        <SelectTrigger>
+                        <SelectTrigger className="w-full">
                           <SelectValue placeholder="Chọn đơn vị" />
                         </SelectTrigger>
                         <SelectContent>
@@ -191,7 +191,6 @@ export const MaterialFormSheet = () => {
                   <FormItem>
                     <FormLabel>Số lượng</FormLabel>
                     <FormControl>
-                      {/* Input number cần xử lý đúng type */}
                       <Input type="number" {...field} />
                     </FormControl>
                     <FormMessage />
@@ -208,8 +207,8 @@ export const MaterialFormSheet = () => {
                   <FormItem>
                     <FormLabel>Tình trạng</FormLabel>
                     <FormControl>
-                      <Select  onValueChange={(value) => field.onChange(value as EMaterialStatus)} value={field.value}>
-                        <SelectTrigger>
+                      <Select onValueChange={(value) => field.onChange(value as EMaterialStatus)} value={field.value}>
+                        <SelectTrigger className="w-full">
                           <SelectValue placeholder="Chọn tình trạng" />
                         </SelectTrigger>
                         <SelectContent>

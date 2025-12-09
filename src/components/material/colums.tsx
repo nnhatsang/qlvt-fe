@@ -66,7 +66,7 @@ export const materialColums: ColumnDef<IMaterial>[] = [
     header: 'Đơn vị tính',
     cell: ({ row }) => {
       const unit = row.getValue<string>('unit');
-      return <span className="font-medium">{unit}</span>;
+      return <span className="">{unit}</span>;
     },
   },
 
@@ -75,7 +75,7 @@ export const materialColums: ColumnDef<IMaterial>[] = [
     header: 'Tình trạng',
     cell: ({ row }) => {
       const status = row.getValue<string>('status');
-      return <span className="font-medium">{status}</span>;
+      return <span className="">{status}</span>;
     },
   },
 

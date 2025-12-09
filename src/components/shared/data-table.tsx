@@ -73,29 +73,36 @@ export function DataTable<TData, TValue>({
 
   return (
     <div className="space-y-4">
+      {/* 1. Header: Search + Filter + Button */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-1 items-center gap-2">
+        <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
           <Input
             placeholder="Tìm kiếm..."
             value={searchTerm}
             onChange={(event) => setSearchTerm(event.target.value)}
-            className="max-w-[250px]" // Giảm width lại chút cho đẹp
+            className="w-full sm:max-w-[250px]" // Mobile full width
           />
-
           {filterSlot}
         </div>
 
-        <Button onClick={() => onOpen('create')}>Thêm mới</Button>
+        <Button onClick={() => onOpen('create')} className="w-full sm:w-auto">
+          Thêm mới
+        </Button>
       </div>
 
-      <div className="rounded-md border">
+      {/* 2. Table */}
+      <div className="rounded-md border overflow-x-auto">
+        {' '}
+        {/* Thêm overflow-x-auto để table không vỡ layout khi nhiều cột */}
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
                   return (
-                    <TableHead key={header.id}>
+                    <TableHead key={header.id} className="whitespace-nowrap">
+                      {' '}
+                      {/* Giữ tiêu đề trên 1 dòng */}
                       {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                     </TableHead>
                   );
@@ -108,7 +115,11 @@ export function DataTable<TData, TValue>({
               table.getRowModel().rows.map((row) => (
                 <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
+                    <TableCell key={cell.id} className="whitespace-nowrap">
+                      {' '}
+                      {/* Giữ nội dung không bị xuống dòng xấu */}
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
                   ))}
                 </TableRow>
               ))
@@ -123,10 +134,10 @@ export function DataTable<TData, TValue>({
         </Table>
       </div>
 
-      {/* Phân trang */}
-      <div className="flex items-center justify-between space-x-2 py-4">
-        <div className="flex items-center space-x-2">
-          <p className="text-sm font-medium">Số dòng mỗi trang</p>
+      {/* 3. Phân trang Responsive */}
+      <div className="flex flex-col items-center justify-between gap-4 py-4 sm:flex-row">
+        <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+          <p className="whitespace-nowrap font-medium">Số dòng/trang</p>
           <Select
             value={`${pagination.pageSize}`}
             onValueChange={(value) => {
@@ -146,21 +157,24 @@ export function DataTable<TData, TValue>({
           </Select>
         </div>
 
+        {/* Phần nút điều hướng */}
         <div className="flex items-center space-x-2">
           <div className="flex w-[100px] items-center justify-center text-sm font-medium">
             Trang {table.getState().pagination.pageIndex + 1} / {table.getPageCount()}
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
-          >
-            Trước
-          </Button>
-          <Button variant="outline" size="sm" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
-            Sau
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => table.previousPage()}
+              disabled={!table.getCanPreviousPage()}
+            >
+              Trước
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+              Sau
+            </Button>
+          </div>
         </div>
       </div>
     </div>
